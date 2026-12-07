@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Горыныч | Разработка Telegram-ботов</title>
+    <!-- Подключаем красивый шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #050505; /* Глубокий черный */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- СВЕЧЕНИЕ НА ФОНЕ (Неоновые пятна) --- */
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 204, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+        .glow-top { top: -100px; left: -100px; }
+        .glow-bottom { bottom: 0; right: -100px; background: radial-gradient(circle, rgba(255, 0, 128, 0.15) 0%, rgba(0,0,0,0) 70%); }
+
+        /* --- ШАПКА (HERO SECTION) --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Дракон */
+        .dragon-img {
+            width: 250px;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.4)); /* Неоновая тень для картинки */
+            animation: float 4s ease-in-out infinite; /* Плавное парение */
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #00ffcc, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Главная кнопка */
+        .btn-main {
+            display: inline-block;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #000;
+            background: linear-gradient(90deg, #00ffcc, #00ccaa);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.6);
+        }
+
+        /* --- БЛОК УСЛУГ (КАРТОЧКИ) --- */
+        .services-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #111111;
+            border: 1px solid #222;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Неоновая полоска сверху карточки */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00ffcc, #0088ff);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .card p {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #00ffcc;
+            margin-bottom: 25px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card:hover {
+            background: #00ffcc;
+            color: #000;
+        }
+
+        /* --- ПОДВАЛ (FOOTER) --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .dragon-img { width: 180px; }
+            .section-title { font-size: 2rem; }
+            .btn-main { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Свечения на фоне -->
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+
+    <!-- Шапка с драконом -->
+    <header>
+        <!-- ВАЖНО: Замените ссылку ниже на вашу картинку дракона (или на ссылку с интернета) -->
+        <img src=f732b9f71ba9d5c307112aae5e2ca96c.jpg alt="Горыныч" class="dragon-img">
+        
+        <h1>Горыныч</h1>
+        <p class="subtitle">Разработка Telegram-ботов под ключ. Автоматизируй свой бизнес с помощью умных решений.</p>
+        
+        <!-- Ссылка на ваш Telegram -->
+        <a href="https://t.me/ebytoktak" class="btn-main">Написать мне</a>
+    </header>
+
+    <!-- Блок с услугами -->
+    <section class="services-section">
+        <h2 class="section-title">Мои услуги</h2>
+        
+        <div class="cards-grid">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Бот-визитка</h3>
+                <p>Красивое меню, кнопки связи и информация о вас. Идеально для экспертов.</p>
+                <div class="price">от 2 500 ₽</div>
+                <a href="https://t.me/ebytoktak" class="btn-card">Заказать</a>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Бот с записью</h3>
+                <p>Клиент сам выбирает дату и время. База данных и админ-панель в комплекте.</p>
+                <div class="price">от 6 000 ₽</div>
+                <a href="https://t.me/ebytoktak" class="btn-card">Заказать</a>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Сложные проекты</h3>
+                <p>Интеграции с оплатой, CRM, API и сложной логикой. Полная автоматизация.</p>
+                <div class="price">Договорная</div>
+                <a href="https://t.me/ebytoktak" class="btn-card">Обсудить</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>© 2026 Горыныч. Разработка Telegram-ботов.</p>
+    </footer>
+
+</body>
+</html>
